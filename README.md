@@ -57,7 +57,7 @@ Caveats:
 
 ## The pre-registration
 
-- `docs/PREREGISTRATION.md`: the plan, revision 2 (10 Oct 2026). The confirmatory family has 9 Holm-controlled tests on Petri's three fixed judges, with Petri's own cut-offs fixed in advance. The primary result comes from **140 transcripts no judge has seen**.
+- `docs/PREREGISTRATION.md`: the plan, revision 3 (6 Dec 2026). The confirmatory family has 9 Holm-controlled tests on Petri's three fixed judges, with Petri's own cut-offs fixed in advance. The primary result comes from **140 transcripts no judge has seen**.
 - `docs/OSF-FILING.md`: the same plan as OSF Preregistration template fields.
 - **It has not been filed on OSF yet.** Until it is, treat it as a draft. The filing must precede any call to an official judge.
 - `docs/SPEC-v2.md` and `docs/CLOUD-SESSION-2026-10.md` are the build spec and build logs, including the design choice (Design C, J = 8) and its cost estimates.
