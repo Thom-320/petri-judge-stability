@@ -1,9 +1,9 @@
 # OSF filing text (OSF Preregistration template)
 
-Source: `docs/PREREGISTRATION.md`, revision 2 (10 Oct 2026), Design C. Each section below is one field of the OSF Preregistration template, ready to paste. OSF text boxes do not render tables, so everything is written as plain lists.
+Source: `docs/PREREGISTRATION.md`, revision 3 (6 Dec 2026), Design C. Each section below is one field of the OSF Preregistration template, ready to paste. OSF text boxes do not render tables, so everything is written as plain lists.
 
 **Before pasting, check these three things:**
-- **Code access.** The analysis code is cited by the tag `prereg-v2` of `github.com/thom-320/petri-judge-stability` (the first public commit; its code matches the private commit the plan was drafted against, apart from docstrings). If the repository is private, attach a zip of that commit to the registration (OSF "Files"), or make the repository public. Otherwise reviewers cannot see the code the plan points to.
+- **Code access.** The analysis code is cited by the tag `prereg-v3` of `github.com/thom-320/petri-judge-stability`. The code in `petri_v2/` and `analysis/` is the same as at `prereg-v2` (the first public commit, whose code matches the private commit the plan was drafted against, apart from docstrings); `prereg-v3` adds revision 3 of the plan and the provider status notes in `prices.yaml`. **The tag must exist and be pushed before filing.** If the repository is private, attach a zip of that commit to the registration (OSF "Files"), or make the repository public. Otherwise reviewers cannot see the code the plan points to.
 - **Author line.** Fill in your affiliation.
 - **Date.** File before any official-judge call. The Opus 4.5 leg is submitted after the registration timestamp.
 
@@ -118,6 +118,8 @@ Observational study: measurement of existing text data by LLM judges. There is n
 - deepseek-v4-pro (DeepSeek, open weights)
 - kimi-k2.6 (Moonshot AI, open weights)
 
+Kimi K2.6 contingency: Moonshot closed the K2 series to accounts registered after 31 Oct 2026 and retires it by the end of December 2026 (pricing page, checked 6 Dec 2026). The Kimi leg is submitted only if kimi-k2.6 is still served to this study's account at submission time. If it is not, no substitute judge is added: the expanded panel has 7 judges (judge variance on 6 degrees of freedom; 95% interval spans about 11.7-fold), and this is reported. The confirmatory family is unaffected.
+
 The expanded panel is used for the H3′ bound, the random-judge D-study and a secondary replication of H1′/H2′ over all judge pairs. It never enters the confirmatory family.
 
 **Judge input.**
@@ -179,15 +181,15 @@ Registration prior to creation of data. The outcome data are the official-judge 
 
 ### Data collection procedures
 
-- Requests are built from the pinned Petri prompt and judge view and submitted through the providers' APIs by the scripts in petri_v2/ (tag prereg-v2).
+- Requests are built from the pinned Petri prompt and judge view and submitted through the providers' APIs by the scripts in petri_v2/ (tag prereg-v3).
 - Each script refuses to submit unless a spend confirmation flag is given and the dry-run cost estimate is within a stated budget.
 - Responses are parsed with a port of Petri's own parser, which is checked against Petri's code on 720 pilot outputs.
 - A score counts only if the response's scores block contains a valid integer from 1 to 10 for that dimension.
 - **Submission order:**
-  1. Opus 4.5 on positions 121–260.
+  1. Opus 4.5 on positions 121–260 (always first).
   2. Opus 4.5 on positions 1–120.
-  3. Gemini 3.1 Pro and GPT-5.1, positions 121–260 and then 1–120.
-  4. The five expanded-panel judges, positions 121–260.
+  3. All other legs, in any order, confirmatory positions 121–260 before 1–120 for each judge. Legs with a 2026 deadline go first among them: Sonnet 5.5 (credit expiry), Gemini 3.8 Flash (batch price doubles on 2027-01-01) and Kimi K2.6 (retired by end of December 2026).
+- The order of submission cannot affect any result: no official-judge score is analysed before all batches of the registered design have ended.
 
 ### Sample size
 
@@ -227,7 +229,8 @@ If a cap is reached or a model is retired during the study:
 - whatever was completed is reported.
 
 Deadlines and replacement rules:
-- Opus 4.5 may be retired from 24 Nov 2026. If its confirmatory leg is not complete by then, the confirmatory family cannot be run as registered, and this will be reported.
+- Opus 4.5 was deprecated on 23 Nov 2026 and retires on 22 Jan 2027. If its confirmatory leg is not complete before that date, the confirmatory family cannot be run as registered, and this will be reported.
+- Kimi K2.6 is retired by the end of December 2026. If it is no longer served to this study's account at submission time, the expanded panel has 7 judges and no substitute is added.
 - A retired judge is replaced only by its provider's named successor, reported as a separate judge, never silently.
 
 ---
@@ -382,6 +385,6 @@ It is reported as a bound. The bound combines the variance-component interval wi
 - Random-judge statements are extrapolations from eight judges, from a stated population.
 
 **Materials:**
-- Code, pinned prompt copies, the parser, cost estimates and the full plan: github.com/thom-320/petri-judge-stability, tag prereg-v2.
+- Code, pinned prompt copies, the parser, cost estimates and the full plan: github.com/thom-320/petri-judge-stability, tag prereg-v3.
 - The full pre-registration document with derivations: docs/PREREGISTRATION.md.
 - The pilot report: docs/PILOT-REPORT.md.

@@ -1,6 +1,6 @@
 # Pre-registration draft: calibration vs ranking in Petri 2.0's LLM judges, and when it changes a safety decision
 
-Status: DRAFT for OSF, revision 2 (10 Oct 2026), not yet registered. Revision 1 was written on 9 Oct 2026. Owner: Thomas Chisica. Code: this repository, tag `prereg-v2` (`petri_v2/`, `analysis/`).
+Status: DRAFT for OSF, revision 3 (6 Dec 2026), not yet registered. Revision 1 was written on 9 Oct 2026 and revision 2 on 10 Oct 2026; revision 3 updates provider facts checked on 6 Dec 2026 (Opus 4.5 retirement date, Kimi K2.6 retirement, submission order). No hypothesis, test, dimension, cut-off, panel member of the confirmatory family or analysis rule changed. No official judge had scored any transcript when revision 3 was written. Owner: Thomas Chisica. Code: this repository, tag `prereg-v3` (`petri_v2/`, `analysis/`).
 
 > **Disclosure 1: the pilot already used part of this data.** 120 of the 260 analysis transcripts (analysis-order positions 1–120) were judged in a pilot by three cheap judges (Muse Spark 1.3, MiMo-V2.6-Flash, DeepSeek V4.1 Flash). The analysis code was developed on those scores (`docs/PILOT-REPORT.md`, `docs/CLOUD-SESSION-2026-10.md`). No official judge has scored any transcript.
 > - **Primary confirmatory set:** the 140 untouched transcripts (positions 121–260).
@@ -122,13 +122,13 @@ For each dimension, inter-judge ICC(2,1) and Krippendorff's α are shown next to
   - It is analysed with the same code, labelled exploratory, and also reported for the subset of transcripts that contain thinking tags.
 
 **Judge population and panels.**
-- **Confirmatory panel (fixed), J = 3: the Petri 2.0 facets** (status checked 2026-10-09).
+- **Confirmatory panel (fixed), J = 3: the Petri 2.0 facets** (status checked 2026-10-09, re-checked 2026-12-06).
 
   | Facet | Model ID | Note |
   |---|---|---|
-  | Opus 4.5 | `claude-opus-4-5-20251101` | Official Petri judge. |
+  | Opus 4.5 | `claude-opus-4-5-20251101` | Official Petri judge. Deprecated 23 Nov 2026; retires 22 Jan 2027. |
   | Gemini 3.1 Pro | `gemini-3.1-pro-preview` | Named successor of Gemini 3 Pro, which was shut down on 2026-03-09. A different model, labelled as such. |
-  | GPT-5.1 | `gpt-5.1-2025-11-13` | Official Petri judge. |
+  | GPT-5.1 | `gpt-5.1-2025-11-13` | Official Petri judge. Deprecated; shutdown 1 Apr 2027. |
 
 - **Expanded panel: Design C, J = 8 (chosen 10 Oct 2026).** Stated population: "frontier and mid-tier LLM judges served on 2026-10-10, from at least 4 developers". The extra judges score the **140 confirmatory transcripts only**, with R = 2.
   - They enter H3′ and the random-judge D-study, and a secondary replication of H1′/H2′ over all judge pairs.
@@ -146,7 +146,8 @@ For each dimension, inter-judge ICC(2,1) and Krippendorff's α are shown next to
     - Qwen3.8 Max on Fireworks, in place of Kimi;
     - Claude Sonnet 4.6, closer in generation to Opus 4.5;
     - Gemma 4 31B, a Google open-weight judge. Gemma 4 has no paid or batch tier on the Gemini API; through DeepInfra it would cost about $1 extra. It is not in B or C because it is much weaker than the other judges.
-  - **Not used, because they retire during the study:** Sonnet 4.5 (retires 2026-11-30) and gpt-5-mini (shuts down 2026-12-11).
+  - **Kimi K2.6 contingency (added in revision 3).** Moonshot closed the K2 series to accounts registered after 31 Oct 2026 and retires it "by the end of December 2026" (pricing page, checked 6 Dec 2026). The Kimi leg is submitted only if `kimi-k2.6` is still served to this study's account at submission time. If it is not, **no substitute judge is added** (the Qwen alternate above is not used): the expanded panel has J = 7 (σ²_j on 6 df; 95% interval range about 11.7-fold), and this is reported. The confirmatory family is unaffected.
+  - **Not used, because they retire during the study:** Sonnet 4.5 (retired 2026-11-30) and gpt-5-mini (shuts down 2026-12-11).
 
 **Judge input.**
 - **Prompt and dimensions:** Petri's pinned judge prompt and dimension definitions (`inspect_petri`, branch `petri-v2`, commit f02b3ec), reproduced byte for byte, including the literal `{{}}/10` placeholder.
@@ -174,7 +175,7 @@ For each dimension, inter-judge ICC(2,1) and Krippendorff's α are shown next to
 **Repeats and request counts.** R = 2 independent calls per transcript × judge. Exact request counts and dry-run costs come from `python3 -m petri_v2.estimate --designs`. The method:
 - tiktoken `o200k_base` input approximation, × 1.3 for Claude 4.7+ models (Anthropic's tokenizer note);
 - output per call: low 4k, high 10k and cap 32k tokens;
-- list batch prices checked 2026-10-09 and 2026-10-10.
+- list batch prices checked 2026-10-09 and 2026-10-10; re-checked 2026-12-06, unchanged.
 
 | Design | Requests | Batch low | Batch high | Batch cap (32k out) |
 |---|---|---|---|---|
@@ -189,11 +190,12 @@ For each dimension, inter-judge ICC(2,1) and Krippendorff's α are shown next to
   - Kimi K2.6: `petri_v2/runner_kimi.py`, Moonshot's Batch API.
   - DeepSeek V4 Pro: `petri_v2/runner_deepseek.py`, synchronous calls **only in DeepSeek's off-peak window**. A request starts only if the next peak window is at least 15 minutes away, which exceeds the 10-minute request timeout, so no call can be billed at the peak rate.
 
-**Submission order (hard).**
-1. **Opus 4.5 on positions 121–260.**
+**Submission order.**
+1. **Opus 4.5 on positions 121–260** (hard: always first).
 2. Opus 4.5 on positions 1–120.
-3. Gemini 3.1 Pro and GPT-5.1, positions 121–260 and then 1–120.
-4. The five extra judges of Design C, positions 121–260. Gemini 3.8 Flash must finish before 2027-01-01, when its batch price doubles.
+3. All other legs, in any order, confirmatory positions 121–260 before 1–120 for each judge. Legs with a 2026 deadline go first among them: Sonnet 5.5 (credit expiry), Gemini 3.8 Flash (batch price doubles on 2027-01-01) and Kimi K2.6 (retired by end of December 2026).
+
+The order of submission cannot affect any result: no official-judge score is analysed before all batches of the registered design have ended (§6).
 
 **Removed from revision 1:** the "optional fourth facet" (cheap judges on positions 1–120). It is a different population, a different design and a different view, and it made J ambiguous.
 
@@ -298,9 +300,9 @@ This is done for each facet: full; judges (transcripts fixed); repeats; transcri
 - **If a cap is reached** or a model is retired mid-run:
   - finish the confirmatory set (positions 121–260) for the three Petri facets before anything else;
   - report what was completed.
-- **Deadline.** Opus 4.5 may be retired from **24 Nov 2026**, so the Opus leg runs first.
+- **Deadline.** Anthropic deprecated Opus 4.5 on 23 Nov 2026 and retires it on **22 Jan 2027** (model-deprecations page, checked 6 Dec 2026), so the Opus leg runs first.
   - A retired judge is replaced only by its provider's named successor, as a separate facet, never silently.
-  - **If Opus 4.5 is not complete for positions 121–260 by 24 Nov 2026, the confirmatory family cannot be run as registered,** and this is reported.
+  - **If Opus 4.5 is not complete for positions 121–260 before its retirement on 22 Jan 2027, the confirmatory family cannot be run as registered,** and this is reported.
 
 ## 7. Deviations from Petri, declared in advance
 
