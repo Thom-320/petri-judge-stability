@@ -136,7 +136,8 @@ def confirm_tables(res):
                 cc = parts[2].split("=")[1]
                 ci = c["H2"]["ci95"][f"diff_{cc}"]
                 est = f"FT - FC = {c['H2']['estimate'][f'diff_{cc}']:+.3f} [{ci[0]:+.3f}, {ci[1]:+.3f}]"
-            lines.append(f"| {k} | {est} | {t['p']:.4f} | {t['p_holm']:.4f} | {'yes' if t['supported'] else 'no'} |")
+            label = " / ".join(parts)  # The JSON key's pipes would split the Markdown cell.
+            lines.append(f"| {label} | {est} | {t['p']:.4f} | {t['p_holm']:.4f} | {'yes' if t['supported'] else 'no'} |")
     lines += ["", "Flip rates under a judge swap / within-judge repeat (H2' target level = bootstrap mean; "
               "transcript level = observed; FT_c is a threshold at Petri's cut-off c, FC a contrast):", "",
               "| Dimension | Role | Level | FC swap / repeat | FT_4 swap / repeat | FT_7 swap / repeat | FT_4 - FC [95% CI] | FT_7 - FC [95% CI] |",
