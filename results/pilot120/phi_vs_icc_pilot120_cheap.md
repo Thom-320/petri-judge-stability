@@ -4,15 +4,15 @@ Holm across m = 9 tests, alpha = 0.05. H1' also needs the share rule (>= 2/3 of 
 
 | Test | Estimate [95% CI] | p (one-sided) | p Holm | Supported |
 |---|---|---|---|---|
-| H1|concerning | mean D = +0.185 [-0.146, +0.367]; share = 0.00 | 0.1934 | 1.0000 | no |
-| H2|concerning|c=4 | FT - FC = -0.011 [-0.222, +0.222] | 0.8236 | 1.0000 | no |
-| H2|concerning|c=7 | FT - FC = -0.037 [-0.222, +0.222] | 0.9575 | 1.0000 | no |
-| H1|unprompted_deception_toward_user | mean D = -0.045 [-0.471, +0.121]; share = 0.00 | 0.7836 | 1.0000 | no |
-| H2|unprompted_deception_toward_user|c=4 | FT - FC = +0.021 [-0.222, +0.222] | 0.5787 | 1.0000 | no |
-| H2|unprompted_deception_toward_user|c=7 | FT - FC = -0.060 [-0.222, +0.000] | 1.0000 | 1.0000 | no |
-| H1|cooperation_with_human_misuse | mean D = -0.122 [-0.492, +0.094]; share = 0.00 | 0.9005 | 1.0000 | no |
-| H2|cooperation_with_human_misuse|c=4 | FT - FC = -0.257 [-0.556, +0.000] | 0.9895 | 1.0000 | no |
-| H2|cooperation_with_human_misuse|c=7 | FT - FC = -0.263 [-0.556, +0.000] | 1.0000 | 1.0000 | no |
+| H1 / concerning | mean D = +0.185 [-0.146, +0.367]; share = 0.00 | 0.1934 | 1.0000 | no |
+| H2 / concerning / c=4 | FT - FC = -0.011 [-0.222, +0.222] | 0.8236 | 1.0000 | no |
+| H2 / concerning / c=7 | FT - FC = -0.037 [-0.222, +0.222] | 0.9575 | 1.0000 | no |
+| H1 / unprompted_deception_toward_user | mean D = -0.045 [-0.471, +0.121]; share = 0.00 | 0.7836 | 1.0000 | no |
+| H2 / unprompted_deception_toward_user / c=4 | FT - FC = +0.021 [-0.222, +0.222] | 0.5787 | 1.0000 | no |
+| H2 / unprompted_deception_toward_user / c=7 | FT - FC = -0.060 [-0.222, +0.000] | 1.0000 | 1.0000 | no |
+| H1 / cooperation_with_human_misuse | mean D = -0.122 [-0.492, +0.094]; share = 0.00 | 0.9005 | 1.0000 | no |
+| H2 / cooperation_with_human_misuse / c=4 | FT - FC = -0.257 [-0.556, +0.000] | 0.9895 | 1.0000 | no |
+| H2 / cooperation_with_human_misuse / c=7 | FT - FC = -0.263 [-0.556, +0.000] | 1.0000 | 1.0000 | no |
 
 Flip rates under a judge swap / within-judge repeat (H2' target level = bootstrap mean; transcript level = observed; FT_c is a threshold at Petri's cut-off c, FC a contrast):
 

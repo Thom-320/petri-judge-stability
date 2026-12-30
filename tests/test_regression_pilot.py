@@ -17,6 +17,22 @@ from conftest import ROOT
 RENAMED = {"kalpha_all6_raters": "kalpha_all_raters", "P_all_three_judges_same_order": "P_all_judges_same_order"}
 
 
+def test_confirmatory_table_keeps_p_values_and_support_under_their_headers():
+    path = os.path.join(ROOT, "results", "pilot120", "results_pilot120_cheap.json")
+    with open(path, encoding="utf-8") as f:
+        pilot = json.load(f)
+    rows = [line for line in run.confirm_tables(pilot).splitlines() if line.startswith("| H")]
+    tests = pilot["confirmatory_family"]["tests"]
+    assert len(rows) == len(tests)
+    for line, (key, test) in zip(rows, tests.items()):
+        label, estimate, p, adjusted, supported = (cell.strip() for cell in line.strip("|").split("|"))
+        assert label == key.replace("|", " / ")
+        assert estimate.startswith("mean D" if key.startswith("H1|") else "FT - FC")
+        assert p == f"{test['p']:.4f}"
+        assert adjusted == f"{test['p_holm']:.4f}"
+        assert supported == ("yes" if test["supported"] else "no")
+
+
 def walk(a, b, path=""):
     bad = []
     if isinstance(a, dict):
